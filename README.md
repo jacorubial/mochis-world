@@ -14,4 +14,5 @@ Agenda personal en español rioplatense. Se instala desde el navegador y funcion
 - `index.html`: la app.
 - `local.js`: guardado en el aparato, copias de seguridad y el que ordena el texto.
 - `sw.js`: hace que abra sin internet. Al cambiar algo, subir el número de `VERSION`.
+- `musica.mp3`: melodía original hecha para esta app.
 - `fonts/`: Instrument Sans y Libre Caslon Display, con licencia SIL OFL.

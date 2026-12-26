@@ -155,11 +155,17 @@ dialog{margin:auto;border-radius:20px}
 .contacts{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
 }
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+.mus{position:absolute;right:0;top:0;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.mus[aria-pressed=true]{background:#fff;color:#0b0e0c}.mus[aria-pressed=true] .no{display:none}
+header .wrap{position:relative}.mus{right:18px;top:calc(18px + env(safe-area-inset-top))}
+.hero{padding-right:58px}.hero:has(svg){padding-right:0}.hero svg{margin-top:46px;width:124px}
+.enmover .mus{right:80px}
+@media(max-width:350px){nav button{font-size:12px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="hero" id="hero"></div>
+  <div class="hero" id="hero"></div><button class="mus" id="mus" aria-pressed="false" aria-label="Poner música"></button>
   <div class="top"><div class="seg" id="seg" role="group" aria-label="Qué querés ver"></div><button class="gear" data-a="ajustes" aria-label="Ajustes y ayuda" id="gear"></button></div>
 </div></header>
 <main class="wrap" id="view"><p class="empty">Abriendo tu mundo…</p></main>
@@ -267,7 +273,7 @@ function pintar(){
   $('#hero').innerHTML=S.tab==='hoy'?`<div><h1>${hh<5||hh>=20?'Buenas noches':hh<13?'Buen día':'Buenas tardes'}${cfg.nombre?', '+esc(cfg.nombre):''}</h1><p>${feliz?'Lo importante ya está hecho.':cap(fmt(hoy(),{weekday:'long',day:'numeric',month:'long'}))}</p></div>${mochi(feliz)}`:`<div><h1>${{semana:'Tu semana',contactos:'Llamadas y mensajes',mover:'Moverme',asistente:'Asistente'}[S.tab]}</h1></div>`;
   $('#seg').innerHTML=[['todo','Todo'],['trabajo','Trabajo'],['vida','Vida']].map(([k,t])=>`<button data-a="area" data-k="${k}" aria-pressed="${S.area===k}">${t}</button>`).join('');
   $('#nav').innerHTML=[['hoy','Hoy','sun'],['semana','Semana','cal'],['contactos','Contactos','tel'],['mover','Moverme','mov'],['asistente','Asistente','star']].map(([k,t,i])=>`<button data-a="tab" data-k="${k}" ${S.tab===k?'aria-current="page"':''}><span>${ico(i)}</span>${t}</button>`).join('');
-  const as=S.tab==='asistente';$('#seg').hidden=S.tab==='mover';document.querySelector('.top').style.cssText=S.tab==='mover'?'justify-content:flex-end;margin-top:-58px':'';$('#add').hidden=as||S.tab==='mover'||estado!=='ok';
+  const as=S.tab==='asistente';$('#seg').hidden=S.tab==='mover';document.querySelector('header').className=S.tab==='mover'?'enmover':'';document.querySelector('.top').style.cssText=S.tab==='mover'?'justify-content:flex-end;margin-top:-58px':'';$('#add').hidden=as||S.tab==='mover'||estado!=='ok';
   if(estado==='ok')view.innerHTML=(aviso?`<p class="note" role="status">${esc(aviso)}</p>`:'')+V[S.tab]();
   else view.innerHTML={cargando:`<p class="empty">${esc(aviso||'Abriendo tu mundo…')}</p>`,
     sin:`<h2>Acá no se puede guardar</h2><p>Este navegador no deja guardar. Si estás en una ventana privada, abrila en una normal.</p>`,
@@ -498,6 +504,23 @@ async function guardarItem(b){const a=cur.a,o=limpio(a);if(!o.title&&!(contacto(
   if(o.type==='evento'&&!o.date){err('Elegí qué día es.');return false}if(o.end&&(!o.time||o.end<=o.time)){err('La hora de fin tiene que ser después del comienzo.');return false}
   if(b)b.disabled=true;try{if(a.nuevo)await crear(a.id,o);else await cambiar(a.id,o);Object.assign(a,o);return true}catch(e){err(errG(e));return false}finally{if(b)b.disabled=false}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f)f(b.dataset,b)});
+/* ---------- música: melodía original, hecha para esta app ---------- */
+const LARGO=64*60/74;let ac=null,vol=null,tema=null,suena=false,quiere=false;
+try{quiere=localStorage.getItem('mw-musica')==='1'}catch{}
+/* musica.mp3 trae un segundo de más en cada punta: se repite solo el medio, sin que se note el corte */
+async function cargarTema(){const r=await fetch('musica.mp3');if(!r.ok)throw 0;return ac.decodeAudioData(await r.arrayBuffer())}
+const botonMusica=()=>{const b=$('#mus');b.setAttribute('aria-pressed',quiere);b.setAttribute('aria-label',quiere?'Apagar la música':'Poner música')};
+async function sonar(){if(suena)return;suena=true;try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}ac=new(self.AudioContext||self.webkitAudioContext)();vol=ac.createGain();vol.gain.value=0;vol.connect(ac.destination)}
+  ac.resume();if(!tema){const f=await cargarTema();tema=ac.createBufferSource();tema.buffer=f;tema.loop=true;tema.loopStart=.5;tema.loopEnd=.5+LARGO;tema.connect(vol);tema.start(0,1)}
+  if(!quiere||document.hidden){suena=false;ac.suspend();return}await ac.resume();const t=ac.currentTime;vol.gain.cancelScheduledValues(t);vol.gain.setTargetAtTime(.35,t,.5)}
+  catch{suena=false;tema=null;quiere=false;botonMusica();toast('No se pudo poner la música. Probá de nuevo con internet.')}}
+function callar(){if(!suena)return;suena=false;const t=ac.currentTime;vol.gain.cancelScheduledValues(t);vol.gain.setTargetAtTime(0,t,.15);setTimeout(()=>{if(!suena)ac.suspend()},document.hidden?0:900)}
+$('#mus').innerHTML=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg>`;botonMusica();
+$('#mus').addEventListener('click',()=>{quiere=!quiere;local('mw-musica',quiere?'1':'0');botonMusica();if(quiere){sonar();toast('Música puesta. Si no la escuchás, sacá el modo silencio y subí el volumen.')}else callar()});
+/* si la dejó puesta, vuelve con el primer toque: el celular no deja que suene sola al abrir */
+document.addEventListener('click',e=>{if(quiere&&!suena&&!e.target.closest('#mus'))sonar()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)callar();else if(quiere&&ac)sonar()});
+
 /* ---------- conexión ---------- */
 function conectar(ruta,rutaCfg){estado='cargando';aviso='';col=db.collection(ruta);movRef=db.collection(ruta.replace(/items$/,'mov'));cfgRef=db.doc(rutaCfg);pintar();
   const t=setTimeout(()=>{aviso='No me puedo conectar todavía. Puede que falten cosas. Sigo intentando.';pintar()},10000);
