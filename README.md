@@ -16,3 +16,19 @@ Agenda personal en español rioplatense. Se instala desde el navegador y funcion
 - `sw.js`: hace que abra sin internet. Al cambiar algo, subir el número de `VERSION`.
 - `musica.mp3`: melodía original hecha para esta app.
 - `fonts/`: Instrument Sans y Libre Caslon Display, con licencia SIL OFL.
+
+## Sonidos para meditar
+Grabaciones tomadas del programa [Blanket](https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md), recortadas, niveladas y preparadas para repetirse.
+
+| Archivo | Autor | Licencia |
+|---|---|---|
+| olas | [Luftrum](https://freesound.org/people/Luftrum/sounds/48412/), edición de Porrumentzio | CC BY |
+| lluvia | [alex36917](https://freesound.org/people/alex36917/sounds/524605/), edición de Porrumentzio | CC BY |
+| tormenta | [Digifish music](https://freesound.org/people/digifishmusic/sounds/41739/), edición de Porrumentzio | CC BY |
+| arroyo | [gluckose](https://freesound.org/people/gluckose/sounds/333987/) | CC0 |
+| viento | [felix.blume](https://freesound.org/people/felix.blume/sounds/217506/), edición de Porrumentzio | CC0 |
+| pajaros | [kvgarlic](https://freesound.org/people/kvgarlic/sounds/156826/), edición de Porrumentzio | CC0 |
+| fogata | [ezwa](https://soundbible.com/1543-Fireplace.html) | Dominio público |
+| noche | [Lisa Redfern](https://soundbible.com/2083-Crickets-Chirping-At-Night.html) | Dominio público |
+
+Los cuencos, las ondas y los ruidos los genera la app.
