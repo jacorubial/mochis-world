@@ -32,3 +32,8 @@ Grabaciones tomadas del programa [Blanket](https://github.com/rafaelmardojai/bla
 | noche | [Lisa Redfern](https://soundbible.com/2083-Crickets-Chirping-At-Night.html) | Dominio público |
 
 Los cuencos, las ondas y los ruidos los genera la app.
+
+## Avisos
+Una app web cerrada no puede avisar sola: alguien tiene que mandarle el aviso. `avisos.js` usa [ntfy.sh](https://ntfy.sh), gratuito y de código abierto.
+El texto se cifra en el aparato (AES-GCM) y la clave no sale de ahí. ntfy ve la hora del aviso, la dirección IP y la suscripción del navegador, no el contenido.
+Programa hasta 3 días por adelantado y se renueva cada vez que se abre la app. En el iPhone hace falta iOS 16.4 o más nuevo y tenerla agregada a inicio.
