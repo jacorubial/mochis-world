@@ -1,6 +1,6 @@
 /* Guarda la app en el dispositivo para que abra sin internet. Al cambiar algún archivo, subí el número de VERSION.
    Los sonidos van aparte para no bajarlos de nuevo con cada cambio: si cambia alguno, subí SONIDOS. */
-const VERSION = 'mochi-5', SONIDOS = 'mochi-sonidos-1';
+const VERSION = 'mochi-6', SONIDOS = 'mochi-sonidos-1';
 const ARCHIVOS = ['./', 'index.html', 'local.js', 'manifest.webmanifest', 'fonts/instrument-sans.woff2', 'fonts/libre-caslon-display.woff2', 'icons/icono-180.png', 'icons/icono-192.png', 'icons/icono-512.png'];
 const AUDIO = ['musica.mp3', ...['olas', 'lluvia', 'tormenta', 'arroyo', 'viento', 'pajaros', 'fogata', 'noche'].map(n => `sonidos/${n}.mp3`)];
 const bajarAudio = async () => { const c = await caches.open(SONIDOS); for (const a of AUDIO) if (!(await c.match(a))) await c.add(a).catch(() => {}); };
