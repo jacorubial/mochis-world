@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<title>Mochi's World</title>
+<title>Mochi</title>
 <meta name="description" content="Agenda personal que funciona sin internet.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -427,7 +427,7 @@ function rango(o){if(!o.time)return[o.date.replace(/-/g,''),mas(o.date,1).replac
 const gcal=o=>{const [a,b]=rango(o);return`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(nombre(o))}&dates=${a}/${b}${o.place?'&location='+encodeURIComponent(o.place):''}${o.notes?'&details='+encodeURIComponent(o.notes.slice(0,800)):''}`};
 function ics(o,seq){const [a,b]=rango(o),t=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'),v=o.time?'':';VALUE=DATE';
   const pl=l=>{const c=[...l],r=[];while(c.length)r.push(c.splice(0,r.length?34:35).join(''));return r.join('\r\n ')};
-  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mochis World//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+o.id+'@mochis-world','SEQUENCE:'+seq,'DTSTAMP:'+utc(new Date()),`DTSTART${v}:${a}`,`DTEND${v}:${b}`,'SUMMARY:'+t(nombre(o)),o.place&&'LOCATION:'+t(o.place),o.notes&&'DESCRIPTION:'+t(o.notes),...(o.time?['-P1D',`-PT${cfg.aviso}M`]:['-PT4H','PT9H']).flatMap(x=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(nombre(o)),'TRIGGER:'+x,'END:VALARM']),'END:VEVENT','END:VCALENDAR'].filter(Boolean).map(pl).join('\r\n')+'\r\n'}
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mochi//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+o.id+'@mochis-world','SEQUENCE:'+seq,'DTSTAMP:'+utc(new Date()),`DTSTART${v}:${a}`,`DTEND${v}:${b}`,'SUMMARY:'+t(nombre(o)),o.place&&'LOCATION:'+t(o.place),o.notes&&'DESCRIPTION:'+t(o.notes),...(o.time?['-P1D',`-PT${cfg.aviso}M`]:['-PT4H','PT9H']).flatMap(x=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(nombre(o)),'TRIGGER:'+x,'END:VALARM']),'END:VEVENT','END:VCALENDAR'].filter(Boolean).map(pl).join('\r\n')+'\r\n'}
 
 /* ---------- asistente sin internet y pase a Claude ---------- */
 const refDe=i=>{for(const[r,id]of refs)if(id===i.id)return r;const r='r'+ ++nref;refs.set(r,i.id);return r};

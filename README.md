@@ -1,4 +1,4 @@
-# Mochi's World
+# Mochi
 
 Agenda personal en español rioplatense. Se instala desde el navegador y funciona sin internet.
 
